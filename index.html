@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>경남외고 심화영어회화 분석지 | 에듀케레 영수학원</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --navy:#1a2744;
+  --navy-light:#2a3a5c;
+  --gold:#c8a84b;
+  --gold-light:#e0c878;
+  --cream:#faf7f0;
+  --gray-bg:#f5f5f0;
+  --text:#2c2c2c;
+  --border:#d4d4d0;
+}
+html, body { font-family:'Noto Sans KR', sans-serif; color:var(--text); background:var(--cream); line-height:1.7; }
+body { display:flex; min-height:100vh; }
+
+/* SIDEBAR */
+#sidebar {
+  width:280px; background:var(--navy); color:#fff;
+  padding:0; position:fixed; left:0; top:0; bottom:0; overflow-y:auto;
+  box-shadow:4px 0 12px rgba(0,0,0,0.1); z-index:100;
+}
+#sidebar .brand {
+  padding:28px 24px 24px; border-bottom:2px solid var(--gold);
+  background:linear-gradient(135deg, #1a2744 0%, #2a3a5c 100%);
+}
+#sidebar .brand h1 {
+  font-family:'Playfair Display', serif;
+  font-size:24px; font-weight:900; color:var(--gold); letter-spacing:1px;
+}
+#sidebar .brand .sub { font-size:12px; color:#c0c0c0; margin-top:4px; letter-spacing:1px; }
+#sidebar .brand .academy {
+  font-size:13px; color:#fff; margin-top:10px; padding-top:10px;
+  border-top:1px solid rgba(255,255,255,0.15); font-weight:500;
+}
+#sidebar .menu { padding:16px 0; }
+#sidebar .menu-title {
+  padding:12px 24px 8px; font-size:11px; color:var(--gold-light);
+  letter-spacing:2px; font-weight:700;
+}
+.passage-btn {
+  display:block; width:100%; text-align:left; padding:14px 24px;
+  background:transparent; border:none; color:#e0e0e0; cursor:pointer;
+  font-family:inherit; font-size:14px; transition:all 0.2s;
+  border-left:3px solid transparent;
+}
+.passage-btn:hover { background:rgba(200,168,75,0.1); color:#fff; }
+.passage-btn.active {
+  background:rgba(200,168,75,0.15); color:var(--gold-light);
+  border-left:3px solid var(--gold); font-weight:500;
+}
+.passage-btn .num {
+  display:inline-block; width:24px; height:24px; line-height:24px; text-align:center;
+  background:var(--gold); color:var(--navy); border-radius:50%; font-weight:700;
+  margin-right:10px; font-size:12px;
+}
+.passage-btn .ttl { display:block; font-size:11px; color:#999; margin-top:3px; margin-left:34px; }
+
+/* MAIN */
+#main { margin-left:280px; flex:1; padding:0; }
+.topbar {
+  background:#fff; padding:18px 40px; border-bottom:2px solid var(--gold);
+  display:flex; justify-content:space-between; align-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.04); position:sticky; top:0; z-index:50;
+}
+.topbar .title-area h2 {
+  font-family:'Playfair Display', serif; font-size:22px; color:var(--navy); font-weight:700;
+}
+.topbar .title-area .ko { font-size:13px; color:#888; margin-top:2px; }
+.topbar .meta { font-size:12px; color:#888; text-align:right; }
+.topbar .meta strong { color:var(--navy); display:block; font-size:14px; }
+
+.content-area { padding:32px 40px; max-width:1100px; margin:0 auto; }
+
+/* PASSAGE COVER */
+.passage { display:none; }
+.passage.active { display:block; }
+
+.passage-header {
+  background:linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  color:#fff; padding:32px 40px; border-radius:12px 12px 0 0;
+  border-bottom:4px solid var(--gold);
+}
+.passage-header .label {
+  font-size:11px; color:var(--gold-light); letter-spacing:3px; font-weight:700;
+}
+.passage-header h3 {
+  font-family:'Playfair Display', serif; font-size:28px; font-weight:700;
+  margin-top:6px; line-height:1.3;
+}
+.passage-header .sub-ko { font-size:14px; color:#c0c0c0; margin-top:6px; }
+
+/* TABS */
+.tabs {
+  background:#fff; display:flex; border-bottom:1px solid var(--border);
+  overflow-x:auto;
+}
+.tab-btn {
+  flex:1; padding:16px 12px; background:transparent; border:none; cursor:pointer;
+  font-family:inherit; font-size:14px; color:#666; font-weight:500;
+  border-bottom:3px solid transparent; transition:all 0.2s; white-space:nowrap;
+  min-width:110px;
+}
+.tab-btn:hover { background:var(--gray-bg); color:var(--navy); }
+.tab-btn.active {
+  color:var(--navy); border-bottom:3px solid var(--gold); font-weight:700;
+  background:var(--cream);
+}
+.tab-btn .icon { display:block; font-size:18px; margin-bottom:4px; }
+
+/* TAB CONTENT */
+.tab-content { display:none; background:#fff; padding:36px 40px; border-radius:0 0 12px 12px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.04); min-height:400px; }
+.tab-content.active { display:block; }
+
+/* === FULL PASSAGE === */
+.full-passage-box {
+  background:#fff; border:2px solid var(--navy); padding:32px 36px;
+  font-family:'EB Garamond', serif; font-size:17px; line-height:1.9;
+  color:#1a1a1a; border-radius:6px; box-shadow:0 4px 16px rgba(26,39,68,0.08);
+}
+.full-passage-box p { margin-bottom:14px; text-align:justify; }
+.full-passage-box .title {
+  font-family:'Playfair Display', serif; font-size:22px; font-weight:700;
+  color:var(--navy); text-align:center; margin-bottom:24px; padding-bottom:14px;
+  border-bottom:2px solid var(--gold);
+}
+.full-passage-box .subtitle {
+  font-family:'Playfair Display', serif; font-size:18px; font-weight:600;
+  color:var(--navy); margin:24px 0 14px; padding-left:12px;
+  border-left:4px solid var(--gold);
+}
+
+/* === SENTENCE ANALYSIS === */
+.sentence-block { margin-bottom:28px; padding-bottom:24px; border-bottom:1px dashed var(--border); }
+.sentence-block:last-child { border-bottom:none; }
+.s-num {
+  display:inline-block; width:28px; height:28px; line-height:28px; text-align:center;
+  background:var(--navy); color:var(--gold); border-radius:50%; font-weight:700;
+  font-size:13px; margin-right:8px; vertical-align:middle;
+}
+.s-eng {
+  background:#fff; border:1px solid #ddd; border-left:4px solid var(--gold);
+  padding:14px 18px; font-family:'EB Garamond', serif; font-size:16px;
+  line-height:1.7; margin-bottom:10px; border-radius:4px; color:#1a1a1a;
+}
+.s-slash {
+  background:var(--gray-bg); padding:12px 16px; border-radius:4px; margin-bottom:8px;
+  font-family:'EB Garamond', serif; font-size:14px; color:#444; line-height:1.7;
+}
+.s-slash .slash { color:var(--gold); font-weight:700; margin:0 4px; }
+.s-trans {
+  padding:10px 16px; color:var(--navy); font-size:14px; font-weight:500;
+  border-left:3px solid var(--navy-light); margin-bottom:10px; background:#f8f6f0;
+}
+.s-grammar { padding:10px 0; }
+.s-grammar .item { margin-bottom:8px; padding:10px 14px; background:#fff8e0;
+  border-left:3px solid var(--gold); border-radius:3px; font-size:13px; line-height:1.6; }
+.s-grammar .item .tag {
+  display:inline-block; background:var(--navy); color:var(--gold); padding:2px 8px;
+  border-radius:3px; font-size:11px; font-weight:700; margin-right:8px;
+}
+.s-grammar .item .ex { color:#5a4a1a; font-style:italic; font-family:'EB Garamond', serif; }
+.s-grammar .item .point { color:#7a6020; font-weight:500; margin-top:4px; display:block; }
+
+/* === VOCAB === */
+.vocab-table { width:100%; border-collapse:collapse; }
+.vocab-row {
+  display:grid; grid-template-columns:1fr 2fr 1fr 2fr;
+  padding:14px 16px; border-bottom:1px solid var(--border); align-items:center;
+  font-size:14px;
+}
+.vocab-row:nth-child(odd) { background:#fafaf5; }
+.vocab-row.header {
+  background:var(--navy); color:var(--gold); font-weight:700; font-size:13px;
+  letter-spacing:1px;
+}
+.vocab-row .word { font-family:'EB Garamond', serif; font-weight:600;
+  font-size:16px; color:var(--navy); }
+.vocab-row .pos { color:#888; font-style:italic; font-size:13px; }
+.vocab-row .deriv { font-family:'EB Garamond', serif; color:#666; font-size:13px; }
+
+/* === TRANSLATION === */
+.trans-box {
+  background:#fff; padding:28px 32px; line-height:2; font-size:15px; color:#2a2a2a;
+  border:1px solid var(--border); border-radius:6px;
+}
+.trans-box p { margin-bottom:14px; text-indent:1em; }
+.trans-box .sub-h { font-weight:700; color:var(--navy); text-indent:0; margin-top:18px; font-size:16px; border-left:3px solid var(--gold); padding-left:10px; }
+
+/* === THEME === */
+.theme-grid { display:grid; gap:18px; }
+.theme-card {
+  background:#fff; border:1px solid var(--border); border-left:4px solid var(--gold);
+  padding:20px 24px; border-radius:4px;
+}
+.theme-card h4 {
+  color:var(--navy); font-size:14px; font-weight:700; margin-bottom:10px;
+  letter-spacing:1px;
+}
+.theme-card h4 .ic {
+  display:inline-block; width:22px; height:22px; line-height:22px; text-align:center;
+  background:var(--navy); color:var(--gold); border-radius:50%; font-size:11px;
+  margin-right:8px;
+}
+.theme-card p { font-size:14px; line-height:1.8; color:#333; }
+.struct-flow { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-top:12px; }
+.struct-step { background:var(--gray-bg); padding:12px 16px; border-radius:4px;
+  border-top:3px solid var(--gold); font-size:13px; }
+.struct-step strong { display:block; color:var(--navy); margin-bottom:4px; font-size:12px; }
+
+/* === QUIZ === */
+.quiz-block {
+  margin-bottom:32px; padding:24px 28px; background:#fff;
+  border:1px solid var(--border); border-radius:6px;
+}
+.quiz-block .q-num {
+  display:inline-block; background:var(--navy); color:var(--gold); padding:4px 12px;
+  border-radius:3px; font-size:12px; font-weight:700; margin-bottom:10px; letter-spacing:1px;
+}
+.quiz-block .q-title { font-size:15px; font-weight:600; color:var(--navy); margin-bottom:14px; }
+.quiz-passage {
+  background:var(--gray-bg); padding:16px 20px; border-radius:4px;
+  font-family:'EB Garamond', serif; font-size:15px; line-height:1.8; margin-bottom:14px;
+  border-left:3px solid var(--navy-light); color:#222;
+}
+.quiz-passage .blank { display:inline-block; min-width:80px; border-bottom:2px solid var(--navy);
+  text-align:center; font-weight:700; color:var(--navy); padding:0 6px; }
+.quiz-passage .underline { border-bottom:2px solid #d44; color:#d44; font-weight:600; padding:0 2px; }
+.quiz-options { display:grid; gap:8px; }
+.q-opt {
+  padding:12px 16px; border:1.5px solid var(--border); background:#fff;
+  border-radius:4px; cursor:pointer; font-family:inherit; font-size:14px;
+  text-align:left; transition:all 0.2s; color:#333;
+}
+.q-opt:hover:not(:disabled) { border-color:var(--gold); background:#fffbf0; }
+.q-opt .o-num { display:inline-block; width:22px; height:22px; line-height:22px;
+  text-align:center; background:var(--gray-bg); color:var(--navy); border-radius:50%;
+  font-weight:700; margin-right:10px; font-size:12px; }
+.q-opt.correct { background:#d4f4dd !important; border-color:#2a8c4a !important; color:#1a5c30; }
+.q-opt.correct .o-num { background:#2a8c4a; color:#fff; }
+.q-opt.wrong { background:#fde8e8 !important; border-color:#d44 !important; color:#a22; }
+.q-opt:disabled { cursor:default; opacity:0.85; }
+.q-feedback { margin-top:12px; padding:12px 16px; border-radius:4px; font-size:13px; display:none; }
+.q-feedback.show { display:block; }
+.q-feedback.correct { background:#e8f8ee; color:#1a5c30; border-left:3px solid #2a8c4a; }
+.q-feedback.wrong { background:#fdecec; color:#a22; border-left:3px solid #d44; }
+.q-feedback strong { display:block; margin-bottom:4px; }
+
+/* 서술형 */
+.essay-block {
+  margin-top:24px; padding:24px 28px; background:#fff8e0;
+  border:1px solid var(--gold-light); border-radius:6px; border-left:4px solid var(--gold);
+}
+.essay-block .q-num { background:var(--gold); color:var(--navy); }
+.essay-block .cond {
+  background:#fff; padding:10px 14px; border-radius:4px; font-size:13px; color:#5a4a1a;
+  margin-bottom:12px; border:1px dashed var(--gold-light);
+}
+.essay-textarea {
+  width:100%; min-height:90px; padding:12px 14px; border:1.5px solid var(--gold-light);
+  border-radius:4px; font-family:inherit; font-size:14px; line-height:1.7; resize:vertical;
+  background:#fff;
+}
+.essay-textarea:focus { outline:none; border-color:var(--gold); }
+.essay-toggle {
+  margin-top:12px; padding:10px 18px; background:var(--navy); color:var(--gold);
+  border:none; border-radius:4px; cursor:pointer; font-family:inherit; font-size:13px;
+  font-weight:600; letter-spacing:1px;
+}
+.essay-toggle:hover { background:var(--navy-light); }
+.essay-answer {
+  display:none; margin-top:12px; padding:14px 18px; background:#fff;
+  border-left:3px solid var(--navy); border-radius:3px; font-size:14px; line-height:1.8;
+}
+.essay-answer.show { display:block; }
+.essay-answer strong { color:var(--navy); display:block; margin-bottom:4px; font-size:12px; letter-spacing:1px; }
+
+/* MOBILE */
+@media (max-width:768px) {
+  body { flex-direction:column; }
+  #sidebar { position:relative; width:100%; height:auto; }
+  #main { margin-left:0; }
+  .topbar { padding:14px 20px; flex-direction:column; align-items:flex-start; gap:6px; }
+  .content-area { padding:20px; }
+  .passage-header { padding:20px 24px; }
+  .passage-header h3 { font-size:22px; }
+  .tab-content { padding:24px 20px; }
+  .full-passage-box { padding:20px 22px; font-size:15px; }
+  .vocab-row { grid-template-columns:1fr 1.5fr; gap:6px; padding:10px 12px; font-size:13px; }
+  .vocab-row .pos, .vocab-row .deriv { display:none; }
+}
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="brand">
+    <h1>EDUCERE</h1>
+    <div class="sub">경남외고 / 심화영어회화</div>
+    <div class="academy">에듀케레 영수학원</div>
+  </div>
+  <nav class="menu">
+    <div class="menu-title">▣ 심화영어회화 분석지</div>
+    <button class="passage-btn active" onclick="showPassage(1)"><span class="num">1</span>UNIT 1 · Teen Life<span class="ttl">Nonverbal Communication</span></button>
+    <button class="passage-btn" onclick="showPassage(2)"><span class="num">2</span>UNIT 3 · Environment<span class="ttl">Environmental Efforts</span></button>
+  </nav>
+  <div style="padding:20px 24px; font-size:11px; color:#888; border-top:1px solid rgba(255,255,255,0.1); margin-top:16px;">
+    📞 055-363-8010<br>경남 양산시 물금읍
+  </div>
+</aside>
+
+<main id="main">
+<!-- ========== PASSAGE 1 ========== -->
+<div class="passage active" id="passage1">
+  <div class="topbar">
+    <div class="title-area">
+      <h2>Culture Insights ①</h2>
+      <div class="ko">Nonverbal Communication in Different Cultures</div>
+    </div>
+    <div class="meta"><strong>경남외고 #01</strong>에듀케레 영수학원</div>
+  </div>
+
+  <div class="content-area">
+    <div class="passage-header">
+      <div class="label">UNIT 1 · TEEN LIFE</div>
+      <h3>Nonverbal Communication in Different Cultures</h3>
+      <div class="sub-ko">서로 다른 문화에서의 비언어적 의사소통</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab(1,1)"><span class="icon">📖</span>전문</button>
+      <button class="tab-btn" onclick="showTab(1,2)"><span class="icon">🔍</span>문장분석</button>
+      <button class="tab-btn" onclick="showTab(1,3)"><span class="icon">📝</span>핵심단어</button>
+      <button class="tab-btn" onclick="showTab(1,4)"><span class="icon">🇰🇷</span>전문해석</button>
+      <button class="tab-btn" onclick="showTab(1,5)"><span class="icon">🎯</span>주제·요지</button>
+      <button class="tab-btn" onclick="showTab(1,6)"><span class="icon">✏️</span>변형문제</button>
+    </div>
+
+    <!-- TAB 1: 전문 -->
+    <div class="tab-content active" id="tab1-1">
+      <div class="full-passage-box">
+        <div class="title">Nonverbal Communication in Different Cultures</div>
+        <p>We might be living in a global world but nonverbal communication in different cultures shows such extreme differences that you might get the feeling that we are from different planets. When you need to communicate and connect with people from different cultures, it makes sense to learn, in advance, about their nonverbal communication. Doing so avoids problems and misunderstandings. Many nonverbal expressions we consider to be fine in our culture can get us into a great deal of trouble in another.</p>
+        <p>Nonverbal communication can be divided into several groups including facial expressions, head movements, hand and arm gestures. Here are some interesting examples from each of the groups.</p>
+
+        <div class="subtitle">Hand and Arm Gestures</div>
+        <p>Hand and arm gestures vary widely from one culture to another. For example, the "thumbs up" or the "Okay" sign are accepted as normal nonverbal communication in North American culture, but they carry rude meanings in the Middle East and Latin America. Yet in still other countries, the "Okay" sign just means "zero," which is not offensive.</p>
+
+        <div class="subtitle">Head Movements</div>
+        <p>In many cultures in the Middle East and also in Bulgaria, the head movement for "Yes" is the exact opposite of the head movement for "Yes" in almost every other culture. You can imagine how confusing it can be to see that somebody is all smiles but his or her head movement means "No." In such cases, saying "Yes" or "No" out loud is enough to avoid confusion.</p>
+
+        <div class="subtitle">Facial Expressions</div>
+        <p>A smile is one of the most common examples of a facial expression. While Americans smile freely at strangers, in Russia this is considered strange and even impolite. In Asian cultures, a smile isn't necessarily an expression of joy and friendliness; it can be used to express embarrassment.</p>
+      </div>
+    </div>
+
+    <!-- TAB 2: 문장분석 -->
+    <div class="tab-content" id="tab1-2">
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">1</span>We might be living in a global world but nonverbal communication in different cultures shows such extreme differences that you might get the feeling that we are from different planets.</div>
+        <div class="s-slash">We might be living <span class="slash">/</span> in a global world <span class="slash">/</span> but nonverbal communication <span class="slash">/</span> in different cultures <span class="slash">/</span> shows such extreme differences <span class="slash">/</span> that you might get the feeling <span class="slash">/</span> that we are from different planets.</div>
+        <div class="s-trans">우리는 살고 있을지 모른다 / 세계화된 세상에 / 그러나 비언어적 의사소통은 / 서로 다른 문화에서 / 매우 극단적인 차이를 보여서 / 당신은 ~한 느낌을 받을지도 모른다 / 우리가 서로 다른 행성에서 왔다는.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">조동사 + 진행형</span><span class="ex">might be living</span> — '~하고 있을지도 모른다'. 추측 + 진행. <span class="point">★ might/may + be + V-ing — 현재 추측의 진행 표현.</span></div>
+          <div class="item"><span class="tag">such ~ that 구문</span><span class="ex">such extreme differences that you might get</span> — '너무 ~해서 ~하다'. <span class="point">★ such + 명사 + that절 / so + 형/부 + that절 구별 빈출.</span></div>
+          <div class="item"><span class="tag">동격 that절</span><span class="ex">the feeling that we are from different planets</span> — feeling을 보충 설명. <span class="point">★ feeling/fact/idea/news + that절 = 동격.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">2</span>When you need to communicate and connect with people from different cultures, it makes sense to learn, in advance, about their nonverbal communication.</div>
+        <div class="s-slash">When you need <span class="slash">/</span> to communicate and connect <span class="slash">/</span> with people from different cultures, <span class="slash">/</span> it makes sense <span class="slash">/</span> to learn, in advance, <span class="slash">/</span> about their nonverbal communication.</div>
+        <div class="s-trans">당신이 ~할 필요가 있을 때 / 의사소통하고 연결될 / 서로 다른 문화의 사람들과 / 이치에 맞다 / 미리 배우는 것이 / 그들의 비언어적 의사소통에 대해.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">가주어 it / 진주어 to-V</span><span class="ex">it makes sense to learn</span> — it = to learn. <span class="point">★ It + 동사 + to-V 구문 — to-V가 진주어.</span></div>
+          <div class="item"><span class="tag">make sense</span><span class="ex">it makes sense to learn</span> — '이치에 맞다, 타당하다'. <span class="point">★ make sense = be reasonable의 관용구.</span></div>
+          <div class="item"><span class="tag">to부정사 병렬</span><span class="ex">to communicate and connect</span> — 두 동사가 병렬, 두 번째 to 생략. <span class="point">★ to-V 병렬에서 두 번째 to 생략 가능.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">3</span>Doing so avoids problems and misunderstandings.</div>
+        <div class="s-slash">Doing so <span class="slash">/</span> avoids problems and misunderstandings.</div>
+        <div class="s-trans">그렇게 하는 것은 / 문제와 오해를 피하게 한다.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">동명사 주어</span><span class="ex">Doing so avoids</span> — 동명사구가 주어 — 단수 취급. <span class="point">★ 동명사 주어 + 단수동사 — 수일치 빈출.</span></div>
+          <div class="item"><span class="tag">do so</span><span class="ex">Doing so</span> — 앞 행동을 받는 표현. <span class="point">★ 대동사 do — '그렇게 하다, 그렇게 함'.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">4</span>Many nonverbal expressions we consider to be fine in our culture can get us into a great deal of trouble in another.</div>
+        <div class="s-slash">Many nonverbal expressions <span class="slash">/</span> we consider to be fine <span class="slash">/</span> in our culture <span class="slash">/</span> can get us into a great deal of trouble <span class="slash">/</span> in another.</div>
+        <div class="s-trans">많은 비언어적 표현들이 / 우리가 괜찮다고 여기는 / 우리 문화에서 / 우리를 큰 곤경에 빠뜨릴 수 있다 / 다른 문화에서.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">목적격 관계대명사 생략</span><span class="ex">expressions (which/that) we consider</span> — that 생략. <span class="point">★ 선행사 + (관계대명사) + S + V — 목적격은 생략 빈번.</span></div>
+          <div class="item"><span class="tag">consider A (to be) B</span><span class="ex">consider to be fine</span> — 'A를 B로 여기다' (5형식). <span class="point">★ consider + 목적어 + (to be) + 보어 형식.</span></div>
+          <div class="item"><span class="tag">get A into B</span><span class="ex">get us into a great deal of trouble</span> — 'A를 B에 빠뜨리다'. <span class="point">★ get into trouble = '곤경에 처하다' 굳어진 표현.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">5</span>Nonverbal communication can be divided into several groups including facial expressions, head movements, hand and arm gestures.</div>
+        <div class="s-slash">Nonverbal communication <span class="slash">/</span> can be divided into several groups <span class="slash">/</span> including facial expressions, head movements, <span class="slash">/</span> hand and arm gestures.</div>
+        <div class="s-trans">비언어적 의사소통은 / 여러 그룹으로 나눠질 수 있다 / 얼굴 표정, 머리 움직임을 포함한 / 손과 팔의 몸짓 등.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">조동사 수동태</span><span class="ex">can be divided</span> — can + be + p.p. <span class="point">★ 조동사 + be + p.p. = 조동사의 수동태.</span></div>
+          <div class="item"><span class="tag">divide into</span><span class="ex">divided into several groups</span> — '~로 나누다'. <span class="point">★ divide A into B / be divided into B (수동).</span></div>
+          <div class="item"><span class="tag">전치사 including</span><span class="ex">including facial expressions</span> — '~을 포함하여'. <span class="point">★ include의 분사 형태 — 전치사 역할.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">6</span>Here are some interesting examples from each of the groups.</div>
+        <div class="s-slash">Here are some interesting examples <span class="slash">/</span> from each of the groups.</div>
+        <div class="s-trans">여기 몇 가지 흥미로운 예가 있다 / 각 그룹에서의.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">도치 (Here + V + S)</span><span class="ex">Here are some examples</span> — 부사 Here 강조 도치. <span class="point">★ Here/There 도치 — 동사 수는 진주어에 일치.</span></div>
+          <div class="item"><span class="tag">each of + 복수명사</span><span class="ex">each of the groups</span> — '~들 각각'. <span class="point">★ each of + the/소유격 + 복수명사 + 단수동사.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">7</span>Hand and arm gestures vary widely from one culture to another.</div>
+        <div class="s-slash">Hand and arm gestures <span class="slash">/</span> vary widely <span class="slash">/</span> from one culture to another.</div>
+        <div class="s-trans">손과 팔의 몸짓은 / 매우 다양하다 / 한 문화에서 다른 문화로.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">vary</span><span class="ex">vary widely</span> — '다양하다, 다르다'. <span class="point">★ vary from A to B = 'A에서 B로 다양하다'.</span></div>
+          <div class="item"><span class="tag">from one ~ to another</span><span class="ex">from one culture to another</span> — '하나에서 또 다른 하나로'. <span class="point">★ 굳어진 표현 — 다양성·변화 강조.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">8</span>For example, the "thumbs up" or the "Okay" sign are accepted as normal nonverbal communication in North American culture, but they carry rude meanings in the Middle East and Latin America.</div>
+        <div class="s-slash">For example, <span class="slash">/</span> the "thumbs up" or the "Okay" sign <span class="slash">/</span> are accepted as normal nonverbal communication <span class="slash">/</span> in North American culture, <span class="slash">/</span> but they carry rude meanings <span class="slash">/</span> in the Middle East and Latin America.</div>
+        <div class="s-trans">예를 들어 / '엄지 척'이나 '오케이' 사인은 / 정상적인 비언어적 의사소통으로 받아들여진다 / 북미 문화에서는 / 그러나 그것들은 무례한 의미를 지닌다 / 중동과 라틴아메리카에서는.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">accept A as B</span><span class="ex">are accepted as normal nonverbal communication</span> — 'A를 B로 받아들이다' 수동태. <span class="point">★ regard/view/accept + A + as + B 패턴.</span></div>
+          <div class="item"><span class="tag">carry meanings</span><span class="ex">carry rude meanings</span> — '의미를 지니다'. <span class="point">★ carry + 추상명사 = '~을 가지다, 함축하다'.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">9</span>Yet in still other countries, the "Okay" sign just means "zero," which is not offensive.</div>
+        <div class="s-slash">Yet in still other countries, <span class="slash">/</span> the "Okay" sign <span class="slash">/</span> just means "zero," <span class="slash">/</span> which is not offensive.</div>
+        <div class="s-trans">하지만 또 다른 나라들에서는 / '오케이' 사인은 / 단지 '0'을 의미한다 / 그것은 모욕적이지 않다.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">계속적 용법 which</span><span class="ex">"zero," which is not offensive</span> — 콤마 + which — 추가 설명. <span class="point">★ , which는 that으로 대체 불가.</span></div>
+          <div class="item"><span class="tag">still other</span><span class="ex">still other countries</span> — '또 다른 (또 하나의)'. <span class="point">★ still은 부사로 다른 명사구 강조.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">10</span>In many cultures in the Middle East and also in Bulgaria, the head movement for "Yes" is the exact opposite of the head movement for "Yes" in almost every other culture.</div>
+        <div class="s-slash">In many cultures in the Middle East <span class="slash">/</span> and also in Bulgaria, <span class="slash">/</span> the head movement for "Yes" <span class="slash">/</span> is the exact opposite <span class="slash">/</span> of the head movement for "Yes" <span class="slash">/</span> in almost every other culture.</div>
+        <div class="s-trans">중동의 많은 문화권과 / 또한 불가리아에서 / "예"를 의미하는 머리의 움직임은 / 정확히 반대다 / "예"를 의미하는 머리의 움직임의 / 거의 모든 다른 문화권에서의.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">the opposite of</span><span class="ex">the exact opposite of the head movement</span> — '~의 반대'. <span class="point">★ 명사 the opposite + of + 명사구.</span></div>
+          <div class="item"><span class="tag">almost every</span><span class="ex">almost every other culture</span> — '거의 모든 다른'. <span class="point">★ almost는 부사로 every를 수식 — most every culture(X).</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">11</span>You can imagine how confusing it can be to see that somebody is all smiles but his or her head movement means "No."</div>
+        <div class="s-slash">You can imagine <span class="slash">/</span> how confusing it can be <span class="slash">/</span> to see that somebody is all smiles <span class="slash">/</span> but his or her head movement means "No."</div>
+        <div class="s-trans">당신은 상상할 수 있다 / 그것이 얼마나 혼란스러울 수 있는지 / 누군가가 활짝 웃고 있는 것을 보는 것이 / 그러나 그/그녀의 머리 움직임은 "아니오"를 의미한다.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">간접의문문</span><span class="ex">how confusing it can be</span> — 의문사 + 형/부 + 주어 + 동사 어순. <span class="point">★ how + 형용사 + S + V — 정도의 강조.</span></div>
+          <div class="item"><span class="tag">가주어 it / 진주어 to-V</span><span class="ex">how confusing it can be to see</span> — it = to see... <span class="point">★ 가주어 it과 진주어 to부정사 호응.</span></div>
+          <div class="item"><span class="tag">관용 표현 all smiles</span><span class="ex">somebody is all smiles</span> — '활짝 웃고 있는'. <span class="point">★ be all + 명사 = '온통 ~이다'.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">12</span>In such cases, saying "Yes" or "No" out loud is enough to avoid confusion.</div>
+        <div class="s-slash">In such cases, <span class="slash">/</span> saying "Yes" or "No" out loud <span class="slash">/</span> is enough <span class="slash">/</span> to avoid confusion.</div>
+        <div class="s-trans">그러한 경우에 / "예" 또는 "아니오"를 큰 소리로 말하는 것이 / 충분하다 / 혼란을 피하는 데에.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">동명사 주어</span><span class="ex">saying "Yes" or "No"... is</span> — 동명사 주어 — 단수동사. <span class="point">★ 동명사구 주어 + is/was 단수 취급.</span></div>
+          <div class="item"><span class="tag">enough to V</span><span class="ex">is enough to avoid</span> — '~할 만큼 충분히 ~한'. <span class="point">★ 형/부 + enough + to-V 어순.</span></div>
+          <div class="item"><span class="tag">out loud</span><span class="ex">saying out loud</span> — '큰 소리로, 들리게'. <span class="point">★ aloud와 의미는 같지만 out loud가 더 구어적.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">13</span>A smile is one of the most common examples of a facial expression.</div>
+        <div class="s-slash">A smile <span class="slash">/</span> is one of the most common examples <span class="slash">/</span> of a facial expression.</div>
+        <div class="s-trans">미소는 / 가장 흔한 예 중의 하나이다 / 얼굴 표정의.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">one of the 최상급 + 복수명사</span><span class="ex">one of the most common examples</span> — '~중 하나'. <span class="point">★ one of + 복수명사 — 단수동사.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">14</span>While Americans smile freely at strangers, in Russia this is considered strange and even impolite.</div>
+        <div class="s-slash">While Americans smile freely <span class="slash">/</span> at strangers, <span class="slash">/</span> in Russia <span class="slash">/</span> this is considered strange <span class="slash">/</span> and even impolite.</div>
+        <div class="s-trans">미국인들은 자유롭게 미소를 짓는 반면 / 낯선 사람들에게 / 러시아에서는 / 이것이 이상하게 여겨진다 / 그리고 심지어 무례하게.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">접속사 while (대조)</span><span class="ex">While Americans smile... in Russia this is</span> — '~하는 반면에'. <span class="point">★ while은 시간(~하는 동안) / 대조(~하는 반면) 두 의미.</span></div>
+          <div class="item"><span class="tag">consider A B (수동)</span><span class="ex">this is considered strange</span> — 'A를 B로 여겨지다'. <span class="point">★ S + be + considered + 보어 — 5형식의 수동.</span></div>
+          <div class="item"><span class="tag">even (강조)</span><span class="ex">and even impolite</span> — '심지어'(부사 강조). <span class="point">★ even은 점층적 강조 부사.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">15</span>In Asian cultures, a smile isn't necessarily an expression of joy and friendliness; it can be used to express embarrassment.</div>
+        <div class="s-slash">In Asian cultures, <span class="slash">/</span> a smile isn't necessarily <span class="slash">/</span> an expression of joy and friendliness; <span class="slash">/</span> it can be used <span class="slash">/</span> to express embarrassment.</div>
+        <div class="s-trans">아시아 문화권에서 / 미소는 반드시 ~이 아니다 / 기쁨과 친근함의 표현이 / 그것은 사용될 수 있다 / 당혹스러움을 표현하는 데에.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">부분 부정 not necessarily</span><span class="ex">isn't necessarily an expression</span> — '반드시 ~인 것은 아니다'. <span class="point">★ not always / not necessarily — 부분부정 빈출.</span></div>
+          <div class="item"><span class="tag">be used to V (수동태)</span><span class="ex">can be used to express</span> — '~하는 데 사용되다'. <span class="point">★ be used to V (사용되다) ↔ be used to V-ing (~에 익숙하다) 구별.</span></div>
+          <div class="item"><span class="tag">세미콜론 (;)</span><span class="ex">friendliness; it can be used</span> — 두 절의 대등한 연결. <span class="point">★ 세미콜론 = 마침표보다 약하고 콤마보다 강함.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: 핵심단어 -->
+    <div class="tab-content" id="tab1-3">
+      <div class="vocab-table">
+        <div class="vocab-row header">
+          <div>단어/표현</div><div>뜻</div><div>품사</div><div>파생어</div>
+        </div>
+        <div class="vocab-row"><div class="word">nonverbal</div><div>비언어적인</div><div class="pos">adj.</div><div class="deriv">verbal (adj.), verbally (adv.)</div></div>
+        <div class="vocab-row"><div class="word">global</div><div>전 세계의, 세계화된</div><div class="pos">adj.</div><div class="deriv">globe (n.), globalize (v.)</div></div>
+        <div class="vocab-row"><div class="word">extreme</div><div>극단적인</div><div class="pos">adj.</div><div class="deriv">extremely (adv.)</div></div>
+        <div class="vocab-row"><div class="word">in advance</div><div>미리, 사전에</div><div class="pos">phr.</div><div class="deriv">advance (v./n.)</div></div>
+        <div class="vocab-row"><div class="word">make sense</div><div>이치에 맞다, 타당하다</div><div class="pos">phr.</div><div class="deriv">sensible (adj.)</div></div>
+        <div class="vocab-row"><div class="word">misunderstanding</div><div>오해</div><div class="pos">n.</div><div class="deriv">misunderstand (v.)</div></div>
+        <div class="vocab-row"><div class="word">consider A to be B</div><div>A를 B로 여기다</div><div class="pos">phr.</div><div class="deriv">consideration (n.)</div></div>
+        <div class="vocab-row"><div class="word">a great deal of</div><div>많은, 다량의</div><div class="pos">phr.</div><div class="deriv">—</div></div>
+        <div class="vocab-row"><div class="word">divide A into B</div><div>A를 B로 나누다</div><div class="pos">phr.</div><div class="deriv">division (n.)</div></div>
+        <div class="vocab-row"><div class="word">facial expression</div><div>얼굴 표정</div><div class="pos">n.</div><div class="deriv">face (n.), facial (adj.)</div></div>
+        <div class="vocab-row"><div class="word">gesture</div><div>몸짓, 제스처</div><div class="pos">n.</div><div class="deriv">—</div></div>
+        <div class="vocab-row"><div class="word">vary</div><div>다양하다, 다르다</div><div class="pos">v.</div><div class="deriv">variety (n.), various (adj.)</div></div>
+        <div class="vocab-row"><div class="word">accept A as B</div><div>A를 B로 받아들이다</div><div class="pos">phr.</div><div class="deriv">acceptance (n.), acceptable (adj.)</div></div>
+        <div class="vocab-row"><div class="word">rude</div><div>무례한</div><div class="pos">adj.</div><div class="deriv">rudely (adv.), rudeness (n.)</div></div>
+        <div class="vocab-row"><div class="word">offensive</div><div>모욕적인, 공격적인</div><div class="pos">adj.</div><div class="deriv">offend (v.), offense (n.)</div></div>
+        <div class="vocab-row"><div class="word">opposite</div><div>반대(의)</div><div class="pos">n./adj.</div><div class="deriv">oppose (v.), opposition (n.)</div></div>
+        <div class="vocab-row"><div class="word">confusing</div><div>혼란스러운</div><div class="pos">adj.</div><div class="deriv">confuse (v.), confusion (n.)</div></div>
+        <div class="vocab-row"><div class="word">all smiles</div><div>활짝 웃고 있는</div><div class="pos">phr.</div><div class="deriv">—</div></div>
+        <div class="vocab-row"><div class="word">out loud</div><div>큰 소리로</div><div class="pos">phr.</div><div class="deriv">aloud (adv.)</div></div>
+        <div class="vocab-row"><div class="word">avoid</div><div>피하다</div><div class="pos">v.</div><div class="deriv">avoidance (n.), avoidable (adj.)</div></div>
+        <div class="vocab-row"><div class="word">stranger</div><div>낯선 사람</div><div class="pos">n.</div><div class="deriv">strange (adj.)</div></div>
+        <div class="vocab-row"><div class="word">impolite</div><div>무례한</div><div class="pos">adj.</div><div class="deriv">polite (adj.), politeness (n.)</div></div>
+        <div class="vocab-row"><div class="word">not necessarily</div><div>반드시 ~인 것은 아닌</div><div class="pos">phr.</div><div class="deriv">necessary (adj.)</div></div>
+        <div class="vocab-row"><div class="word">friendliness</div><div>친근함</div><div class="pos">n.</div><div class="deriv">friendly (adj.), friend (n.)</div></div>
+        <div class="vocab-row"><div class="word">embarrassment</div><div>당혹스러움</div><div class="pos">n.</div><div class="deriv">embarrass (v.), embarrassed (adj.)</div></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: 전문해석 -->
+    <div class="tab-content" id="tab1-4">
+      <div class="trans-box">
+        <p>우리는 세계화된 세상 속에 살고 있을지 몰라도, 서로 다른 문화에서의 비언어적 의사소통은 너무나 극단적인 차이를 보여 주어 마치 우리가 서로 다른 행성에서 온 것 같은 느낌마저 받을 수 있다. 다른 문화권의 사람들과 의사소통하고 관계를 맺어야 할 때는, 그들의 비언어적 의사소통에 대해 미리 배워 두는 것이 합리적이다. 그렇게 하면 문제와 오해를 피할 수 있다. 우리 문화에서는 괜찮다고 여겨지는 많은 비언어적 표현들이 다른 문화에서는 우리를 큰 곤경에 빠뜨릴 수도 있다.</p>
+        <p>비언어적 의사소통은 얼굴 표정, 머리 움직임, 손과 팔의 몸짓 등 여러 그룹으로 나눌 수 있다. 다음은 각 그룹별로 흥미로운 몇 가지 예이다.</p>
+        <p class="sub-h">▣ 손과 팔의 몸짓</p>
+        <p>손과 팔의 몸짓은 문화마다 매우 다양하다. 예를 들어, '엄지 척(thumbs up)'이나 '오케이(Okay)' 사인은 북미 문화에서는 정상적인 비언어적 의사소통으로 받아들여지지만, 중동이나 라틴아메리카에서는 무례한 의미를 가진다. 그러나 또 다른 일부 나라들에서는 '오케이' 사인이 단지 '0(영)'을 뜻할 뿐이며, 모욕적이지 않다.</p>
+        <p class="sub-h">▣ 머리 움직임</p>
+        <p>중동의 많은 문화권과 불가리아에서는 '예(Yes)'를 나타내는 머리의 움직임이 거의 모든 다른 문화권에서 '예'를 나타내는 머리의 움직임과 정확히 반대이다. 누군가가 환하게 미소 짓고 있는데, 머리의 움직임은 '아니오'를 뜻하는 것을 본다면 얼마나 혼란스러울지 상상해 보라. 이런 경우에는 '예' 또는 '아니오'를 큰 소리로 말하는 것만으로도 혼란을 피하기에 충분하다.</p>
+        <p class="sub-h">▣ 얼굴 표정</p>
+        <p>미소는 가장 흔한 얼굴 표정의 예 가운데 하나이다. 미국인들은 낯선 사람에게도 거리낌 없이 미소를 짓지만, 러시아에서는 이러한 행동이 이상하게 여겨지고 심지어 무례하게 여겨진다. 아시아 문화권에서 미소는 반드시 기쁨과 친근함의 표현인 것은 아니며, 당혹스러움을 표현하는 데에도 사용될 수 있다.</p>
+      </div>
+    </div>
+
+    <!-- TAB 5: 주제·요지 -->
+    <div class="tab-content" id="tab1-5">
+      <div class="theme-grid">
+        <div class="theme-card">
+          <h4><span class="ic">主</span>주제 (Topic)</h4>
+          <p>문화권에 따라 다르게 해석되는 비언어적 의사소통(손짓·머리 움직임·표정)의 차이</p>
+        </div>
+        <div class="theme-card">
+          <h4><span class="ic">旨</span>요지 (Main Idea)</h4>
+          <p>비언어적 표현은 문화마다 매우 다르게 해석되므로, 다른 문화권의 사람들과 의사소통하기 전 그들의 비언어적 의사소통 방식을 미리 배워 두어야 오해와 곤경을 피할 수 있다.</p>
+        </div>
+        <div class="theme-card">
+          <h4><span class="ic">構</span>구조 흐름 (Structure)</h4>
+          <div class="struct-flow">
+            <div class="struct-step"><strong>① 도입</strong>세계화 시대에도 비언어적 의사소통은 문화마다 극단적으로 다름</div>
+            <div class="struct-step"><strong>② 사례 1</strong>손/팔 몸짓 — 'thumbs up', 'Okay' 사인의 의미 차이</div>
+            <div class="struct-step"><strong>③ 사례 2</strong>머리 움직임 — 중동·불가리아의 'Yes/No' 반대</div>
+            <div class="struct-step"><strong>④ 사례 3</strong>얼굴 표정 — 미소의 문화별 해석 차이 (미·러·아시아)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: 변형문제 -->
+    <div class="tab-content" id="tab1-6">
+      <div class="quiz-block" id="q1-1">
+        <span class="q-num">Q1 · 주제 추론</span>
+        <div class="q-title">윗글의 주제로 가장 적절한 것은?</div>
+        <div class="quiz-options">
+          <button class="q-opt" onclick="check('q1-1', this, false)"><span class="o-num">①</span>전 세계 표준 비언어적 의사소통 체계 정립의 필요성</button>
+          <button class="q-opt" onclick="check('q1-1', this, true)"><span class="o-num">②</span>문화권에 따라 달라지는 비언어적 의사소통의 다양한 양상</button>
+          <button class="q-opt" onclick="check('q1-1', this, false)"><span class="o-num">③</span>외국어 학습에서 발음과 억양보다 중요한 표정 사용법</button>
+          <button class="q-opt" onclick="check('q1-1', this, false)"><span class="o-num">④</span>해외여행 시 안전을 위한 기본 매너와 에티켓 가이드</button>
+          <button class="q-opt" onclick="check('q1-1', this, false)"><span class="o-num">⑤</span>러시아와 미국 사이의 문화적 갈등을 해결하는 방법</button>
+        </div>
+        <div class="q-feedback" id="fb-q1-1"></div>
+      </div>
+
+      <div class="quiz-block" id="q1-2">
+        <span class="q-num">Q2 · 빈칸 추론</span>
+        <div class="q-title">윗글의 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+        <div class="quiz-passage">
+          When you need to communicate and connect with people from different cultures, it makes sense to learn, <span class="blank">________</span>, about their nonverbal communication.
+        </div>
+        <div class="quiz-options">
+          <button class="q-opt" onclick="check('q1-2', this, false)"><span class="o-num">①</span>by chance</button>
+          <button class="q-opt" onclick="check('q1-2', this, true)"><span class="o-num">②</span>in advance</button>
+          <button class="q-opt" onclick="check('q1-2', this, false)"><span class="o-num">③</span>at random</button>
+          <button class="q-opt" onclick="check('q1-2', this, false)"><span class="o-num">④</span>on purpose</button>
+          <button class="q-opt" onclick="check('q1-2', this, false)"><span class="o-num">⑤</span>in silence</button>
+        </div>
+        <div class="q-feedback" id="fb-q1-2"></div>
+      </div>
+
+      <div class="quiz-block" id="q1-3">
+        <span class="q-num">Q3 · 어법 오류</span>
+        <div class="q-title">밑줄 친 부분 중, 어법상 <strong>틀린</strong> 것은?</div>
+        <div class="quiz-passage">
+          When you need to communicate with people from different cultures, it <span class="underline">①makes</span> sense to learn about their nonverbal communication. Many nonverbal expressions we <span class="underline">②consider</span> to be fine in our culture can get us into trouble in another. Nonverbal communication can <span class="underline">③be divided</span> into several groups. The "Okay" sign just means "zero," <span class="underline">④that</span> is not offensive. In Asian cultures, a smile isn't necessarily an expression of joy; it can be used to <span class="underline">⑤express</span> embarrassment.
+        </div>
+        <div class="quiz-options">
+          <button class="q-opt" onclick="check('q1-3', this, false)"><span class="o-num">①</span>makes</button>
+          <button class="q-opt" onclick="check('q1-3', this, false)"><span class="o-num">②</span>consider</button>
+          <button class="q-opt" onclick="check('q1-3', this, false)"><span class="o-num">③</span>be divided</button>
+          <button class="q-opt" onclick="check('q1-3', this, true)"><span class="o-num">④</span>that</button>
+          <button class="q-opt" onclick="check('q1-3', this, false)"><span class="o-num">⑤</span>express</button>
+        </div>
+        <div class="q-feedback" id="fb-q1-3"></div>
+      </div>
+
+      <div class="quiz-block" id="q1-4">
+        <span class="q-num">Q4 · 내용 불일치</span>
+        <div class="q-title">윗글의 내용과 일치하지 <strong>않는</strong> 것은?</div>
+        <div class="quiz-options">
+          <button class="q-opt" onclick="check('q1-4', this, false)"><span class="o-num">①</span>비언어적 의사소통은 문화마다 극단적인 차이를 보일 수 있다.</button>
+          <button class="q-opt" onclick="check('q1-4', this, false)"><span class="o-num">②</span>'Okay' 사인은 중동과 라틴아메리카에서 무례한 의미를 가진다.</button>
+          <button class="q-opt" onclick="check('q1-4', this, true)"><span class="o-num">③</span>중동과 불가리아의 'Yes' 머리 움직임은 다른 문화권과 동일하다.</button>
+          <button class="q-opt" onclick="check('q1-4', this, false)"><span class="o-num">④</span>러시아에서는 낯선 사람에게 미소 짓는 것이 이상하게 여겨진다.</button>
+          <button class="q-opt" onclick="check('q1-4', this, false)"><span class="o-num">⑤</span>아시아 문화권에서 미소는 당혹스러움의 표현으로 사용될 수 있다.</button>
+        </div>
+        <div class="q-feedback" id="fb-q1-4"></div>
+      </div>
+
+      <div class="quiz-block" id="q1-5">
+        <span class="q-num">Q5 · 글의 순서</span>
+        <div class="q-title">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+        <div class="quiz-passage">
+          <strong>(주어진 글)</strong> Hand and arm gestures vary widely from one culture to another.<br><br>
+          <strong>(A)</strong> Yet in still other countries, the "Okay" sign just means "zero," which is not offensive.<br><br>
+          <strong>(B)</strong> For example, the "thumbs up" or the "Okay" sign are accepted as normal nonverbal communication in North American culture, but they carry rude meanings in the Middle East and Latin America.<br><br>
+          <strong>(C)</strong> So before traveling to a new country, it is wise to check whether your familiar gestures might be considered rude there.
+        </div>
+        <div class="quiz-options">
+          <button class="q-opt" onclick="check('q1-5', this, false)"><span class="o-num">①</span>(A) - (B) - (C)</button>
+          <button class="q-opt" onclick="check('q1-5', this, false)"><span class="o-num">②</span>(A) - (C) - (B)</button>
+          <button class="q-opt" onclick="check('q1-5', this, true)"><span class="o-num">③</span>(B) - (A) - (C)</button>
+          <button class="q-opt" onclick="check('q1-5', this, false)"><span class="o-num">④</span>(C) - (A) - (B)</button>
+          <button class="q-opt" onclick="check('q1-5', this, false)"><span class="o-num">⑤</span>(C) - (B) - (A)</button>
+        </div>
+        <div class="q-feedback" id="fb-q1-5"></div>
+      </div>
+
+      <!-- 서술형 -->
+      <div class="essay-block">
+        <span class="q-num">서술형 1 · 빈칸 요약</span>
+        <div class="q-title">다음 빈칸 (A), (B)에 들어갈 말을 본문에서 찾아 쓰시오.</div>
+        <div class="cond">조건: 본문의 표현을 그대로 사용할 것.</div>
+        <div class="quiz-passage">
+          Many nonverbal expressions that we consider <strong>(A)</strong> ________ in our culture can carry <strong>(B)</strong> ________ meanings in another, so it is wise to learn about other cultures' nonverbal communication in advance.
+        </div>
+        <textarea class="essay-textarea" placeholder="(A): &#10;(B): "></textarea>
+        <button class="essay-toggle" onclick="toggleAns('ans1-1')">▼ 모범답안 보기</button>
+        <div class="essay-answer" id="ans1-1">
+          <strong>모범답안</strong>
+          (A) fine<br>
+          (B) rude
+        </div>
+      </div>
+
+      <div class="essay-block">
+        <span class="q-num">서술형 2 · 영어 서술</span>
+        <div class="q-title">다음 질문에 본문 내용을 근거로 영어로 답하시오.</div>
+        <div class="cond">조건: 완전한 영어 문장으로 작성, 30단어 내외.</div>
+        <div class="quiz-passage">
+          Q. According to the passage, how can a smile be interpreted differently across cultures? Give at least two examples.
+        </div>
+        <textarea class="essay-textarea" placeholder="Write your answer here..."></textarea>
+        <button class="essay-toggle" onclick="toggleAns('ans1-2')">▼ 모범답안 보기</button>
+        <div class="essay-answer" id="ans1-2">
+          <strong>모범답안</strong>
+          Americans smile freely at strangers, but in Russia smiling at strangers is considered strange and even impolite, while in Asian cultures a smile can also express embarrassment rather than joy.
+        </div>
+      </div>
+
+      <div class="essay-block">
+        <span class="q-num">서술형 3 · 한국어 서술</span>
+        <div class="q-title">다음 질문에 본문 내용을 근거로 한국어로 답하시오.</div>
+        <div class="cond">조건: 한국어로 두 문장 이내, 본문의 핵심 어휘를 활용할 것.</div>
+        <div class="quiz-passage">
+          Q. 글쓴이가 다른 문화권의 사람들과 의사소통할 때 그 문화의 비언어적 표현을 미리 배워 두어야 한다고 말한 이유를 구체적으로 서술하시오.
+        </div>
+        <textarea class="essay-textarea" placeholder="여기에 답을 작성하세요..."></textarea>
+        <button class="essay-toggle" onclick="toggleAns('ans1-3')">▼ 모범답안 보기</button>
+        <div class="essay-answer" id="ans1-3">
+          <strong>모범답안</strong>
+          우리 문화에서는 괜찮다고 여기는 비언어적 표현이 다른 문화에서는 무례하거나 모욕적인 의미로 받아들여져 우리를 큰 곤경에 빠뜨릴 수 있기 때문이다. 미리 학습해 두면 이러한 문제와 오해를 사전에 피할 수 있다.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- ========== PASSAGE 2 ========== -->
+<div class="passage" id="passage2">
+  <div class="topbar">
+    <div class="title-area">
+      <h2>Culture Insights ②</h2>
+      <div class="ko">Environmental Efforts around the World</div>
+    </div>
+    <div class="meta"><strong>경남외고 #02</strong>에듀케레 영수학원</div>
+  </div>
+
+  <div class="content-area">
+    <div class="passage-header">
+      <div class="label">UNIT 3 · ENVIRONMENT</div>
+      <h3>Environmental Efforts around the World</h3>
+      <div class="sub-ko">전 세계의 환경 보호 노력</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab(2,1)"><span class="icon">📖</span>전문</button>
+      <button class="tab-btn" onclick="showTab(2,2)"><span class="icon">🔍</span>문장분석</button>
+      <button class="tab-btn" onclick="showTab(2,3)"><span class="icon">📝</span>핵심단어</button>
+      <button class="tab-btn" onclick="showTab(2,4)"><span class="icon">🇰🇷</span>전문해석</button>
+      <button class="tab-btn" onclick="showTab(2,5)"><span class="icon">🎯</span>주제·요지</button>
+      <button class="tab-btn" onclick="showTab(2,6)"><span class="icon">✏️</span>변형문제</button>
+    </div>
+
+    <!-- TAB 1: 전문 -->
+    <div class="tab-content active" id="tab2-1">
+      <div class="full-passage-box">
+        <div class="title">Environmental Efforts around the World</div>
+        <p>The Earth is our home planet, and we all must protect its environment. Different countries are taking different steps to save the Earth, and in some cases, these measures show a country's national character. Looking at the examples, we can see that our world's nations are taking a variety of actions to meet the challenge of saving our planet.</p>
+
+        <div class="subtitle">Cycling Culture</div>
+        <p>In Denmark, city governments have promoted cycling as cleaner and healthier than car travel. More than one-third of the people in Copenhagen ride bicycles to school or work. In one survey, 80 percent of the residents felt positive about the city's bicycle culture. In fact, bicycle travel is a strong national tradition in Denmark.</p>
+
+        <div class="subtitle">Electric Car Sharing</div>
+        <p>The national government of France is providing money to promote electric car sharing. The country's goal is to provide eco-friendly electric cars for public use on a paid subscription basis, employing a network of parking and charging stations throughout each city.</p>
+
+        <div class="subtitle">Renewable Energy Innovations</div>
+        <p>The leaders of China are aware of their country's status as the world's largest carbon dioxide polluter. They are putting many plans into action to promote renewable energy. Also, they recently set a limit on the use of coal for fuel.</p>
+
+        <div class="subtitle">Green Zones</div>
+        <p>In Germany, "green zones" are being established in city centers, which are "restricted use areas" designed to improve air quality. Vehicles can't enter the places if they don't have a sticker assuring they have an acceptable emission level.</p>
+      </div>
+    </div>
+
+    <!-- TAB 2: 문장분석 -->
+    <div class="tab-content" id="tab2-2">
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">1</span>The Earth is our home planet, and we all must protect its environment.</div>
+        <div class="s-slash">The Earth is our home planet, <span class="slash">/</span> and we all must protect <span class="slash">/</span> its environment.</div>
+        <div class="s-trans">지구는 우리의 고향 행성이다 / 그리고 우리 모두는 지켜야 한다 / 그것의 환경을.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">동격 관계</span><span class="ex">our home planet</span> — 우리의 고향 = 행성. <span class="point">★ home + 명사 — 형용사적 용법으로 '고향의'.</span></div>
+          <div class="item"><span class="tag">we all (강조)</span><span class="ex">we all must protect</span> — '우리 모두'(주어 강조). <span class="point">★ all of us = we all — 어순 차이.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">2</span>Different countries are taking different steps to save the Earth, and in some cases, these measures show a country's national character.</div>
+        <div class="s-slash">Different countries <span class="slash">/</span> are taking different steps <span class="slash">/</span> to save the Earth, <span class="slash">/</span> and in some cases, <span class="slash">/</span> these measures show <span class="slash">/</span> a country's national character.</div>
+        <div class="s-trans">서로 다른 나라들이 / 서로 다른 조치들을 취하고 있다 / 지구를 구하기 위해 / 그리고 어떤 경우에는 / 이러한 조치들은 보여준다 / 한 나라의 국민성을.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">현재진행</span><span class="ex">are taking different steps</span> — 현재 진행 중인 행동·노력. <span class="point">★ be + V-ing — 진행 중·일시적 행위.</span></div>
+          <div class="item"><span class="tag">to부정사 부사적 (목적)</span><span class="ex">to save the Earth</span> — '지구를 구하기 위해'. <span class="point">★ in order to / so as to와 동일.</span></div>
+          <div class="item"><span class="tag">take steps</span><span class="ex">taking different steps</span> — '조치를 취하다'. <span class="point">★ take action / take measures와 같은 의미.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">3</span>Looking at the examples, we can see that our world's nations are taking a variety of actions to meet the challenge of saving our planet.</div>
+        <div class="s-slash">Looking at the examples, <span class="slash">/</span> we can see <span class="slash">/</span> that our world's nations <span class="slash">/</span> are taking a variety of actions <span class="slash">/</span> to meet the challenge <span class="slash">/</span> of saving our planet.</div>
+        <div class="s-trans">예시들을 살펴보면 / 우리는 알 수 있다 / 우리 세계의 국가들이 / 다양한 조치를 취하고 있다는 것을 / 도전 과제를 해결하기 위해 / 우리 행성을 구한다는.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">분사구문 (조건/시간)</span><span class="ex">Looking at the examples</span> — = If/When we look at... <span class="point">★ 분사구문 첫머리 동사 — 의미상 주어는 주절 주어와 일치.</span></div>
+          <div class="item"><span class="tag">a variety of</span><span class="ex">a variety of actions</span> — '다양한'. <span class="point">★ a variety of + 복수명사 — 복수동사.</span></div>
+          <div class="item"><span class="tag">meet the challenge</span><span class="ex">meet the challenge of saving</span> — '도전에 응하다, 과제를 해결하다'. <span class="point">★ meet은 '응하다, 충족시키다'의 뜻.</span></div>
+          <div class="item"><span class="tag">동격 of + 동명사</span><span class="ex">the challenge of saving</span> — '~한다는 도전'. <span class="point">★ 명사 + of + 동명사 = 동격적 의미.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">4</span>In Denmark, city governments have promoted cycling as cleaner and healthier than car travel.</div>
+        <div class="s-slash">In Denmark, <span class="slash">/</span> city governments have promoted cycling <span class="slash">/</span> as cleaner and healthier <span class="slash">/</span> than car travel.</div>
+        <div class="s-trans">덴마크에서 / 시 정부들은 자전거 타기를 장려해 왔다 / 더 깨끗하고 건강한 것으로서 / 자동차 여행보다.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">현재완료</span><span class="ex">have promoted</span> — 과거부터 현재까지 계속된 정책. <span class="point">★ have/has + p.p. — 계속·결과 의미.</span></div>
+          <div class="item"><span class="tag">promote A as B</span><span class="ex">promoted cycling as cleaner and healthier</span> — 'A를 B로서 장려하다'. <span class="point">★ promote/regard/view + A + as + B 패턴.</span></div>
+          <div class="item"><span class="tag">비교급 + than</span><span class="ex">cleaner and healthier than car travel</span> — 두 대상의 비교. <span class="point">★ 형용사 + -er + than ~.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">5</span>More than one-third of the people in Copenhagen ride bicycles to school or work.</div>
+        <div class="s-slash">More than one-third <span class="slash">/</span> of the people in Copenhagen <span class="slash">/</span> ride bicycles <span class="slash">/</span> to school or work.</div>
+        <div class="s-trans">3분의 1 이상이 / 코펜하겐 사람들 중 / 자전거를 탄다 / 학교나 직장으로.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">분수 표현</span><span class="ex">one-third of the people</span> — '~의 3분의 1'. <span class="point">★ 기수-서수 형태 / 분자가 2 이상이면 분모에 -s.</span></div>
+          <div class="item"><span class="tag">분수 + of 명사 + 동사 수일치</span><span class="ex">one-third of the people... ride</span> — of 뒤 명사가 복수면 복수동사. <span class="point">★ 분수/퍼센트 + of + N — N에 동사 수 일치.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">6</span>In one survey, 80 percent of the residents felt positive about the city's bicycle culture.</div>
+        <div class="s-slash">In one survey, <span class="slash">/</span> 80 percent of the residents <span class="slash">/</span> felt positive <span class="slash">/</span> about the city's bicycle culture.</div>
+        <div class="s-trans">한 설문조사에서 / 주민의 80퍼센트가 / 긍정적으로 느꼈다 / 그 도시의 자전거 문화에 대해.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">feel + 형용사</span><span class="ex">felt positive</span> — 2형식 — '~하게 느끼다'. <span class="point">★ feel/look/seem + 형용사 = 감각·상태 동사.</span></div>
+          <div class="item"><span class="tag">percent + of + 명사</span><span class="ex">80 percent of the residents</span> — 동사 수는 of 뒤 명사에 일치. <span class="point">★ 80% of N — N이 복수면 복수동사.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">7</span>In fact, bicycle travel is a strong national tradition in Denmark.</div>
+        <div class="s-slash">In fact, <span class="slash">/</span> bicycle travel <span class="slash">/</span> is a strong national tradition <span class="slash">/</span> in Denmark.</div>
+        <div class="s-trans">사실 / 자전거 여행은 / 강한 국가적 전통이다 / 덴마크에서.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">in fact</span><span class="ex">In fact</span> — '사실은, 실제로'(보충·강조). <span class="point">★ 앞 진술의 부연 설명 시 사용.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">8</span>The national government of France is providing money to promote electric car sharing.</div>
+        <div class="s-slash">The national government of France <span class="slash">/</span> is providing money <span class="slash">/</span> to promote electric car sharing.</div>
+        <div class="s-trans">프랑스 중앙 정부는 / 자금을 제공하고 있다 / 전기차 공유를 장려하기 위해.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">to부정사 (목적)</span><span class="ex">to promote electric car sharing</span> — '~을 장려하기 위해'. <span class="point">★ in order to + V와 같은 의미.</span></div>
+          <div class="item"><span class="tag">동명사 (명사적 사용)</span><span class="ex">electric car sharing</span> — sharing이 명사로 굳어진 형태. <span class="point">★ 동명사가 합성명사 일부로 자리잡음.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">9</span>The country's goal is to provide eco-friendly electric cars for public use on a paid subscription basis, employing a network of parking and charging stations throughout each city.</div>
+        <div class="s-slash">The country's goal is <span class="slash">/</span> to provide eco-friendly electric cars <span class="slash">/</span> for public use <span class="slash">/</span> on a paid subscription basis, <span class="slash">/</span> employing a network <span class="slash">/</span> of parking and charging stations <span class="slash">/</span> throughout each city.</div>
+        <div class="s-trans">그 나라의 목표는 / 친환경 전기차를 제공하는 것이다 / 일반 대중의 사용을 위해 / 유료 구독 방식으로 / 네트워크를 활용하면서 / 주차장과 충전소의 / 각 도시 전역에 걸쳐.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">to부정사 보어</span><span class="ex">goal is to provide</span> — be동사 뒤 보어로 to부정사. <span class="point">★ The goal is to V — '목표는 ~하는 것이다'.</span></div>
+          <div class="item"><span class="tag">분사구문 (부대상황)</span><span class="ex">employing a network</span> — '~을 활용하면서'. <span class="point">★ V-ing 분사구문 — 동시 동작·수단.</span></div>
+          <div class="item"><span class="tag">on a ~ basis</span><span class="ex">on a paid subscription basis</span> — '~한 방식으로'. <span class="point">★ on a daily/regular/paid basis 등 굳어진 형식.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">10</span>The leaders of China are aware of their country's status as the world's largest carbon dioxide polluter.</div>
+        <div class="s-slash">The leaders of China <span class="slash">/</span> are aware of <span class="slash">/</span> their country's status <span class="slash">/</span> as the world's largest carbon dioxide polluter.</div>
+        <div class="s-trans">중국의 지도자들은 / 잘 알고 있다 / 자신들의 나라의 위상을 / 세계 최대의 이산화탄소 오염국으로서의.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">be aware of</span><span class="ex">are aware of their country's status</span> — '~을 알고 있다, 인식하다'. <span class="point">★ aware는 of + 명사/동명사 / that절 모두 가능.</span></div>
+          <div class="item"><span class="tag">전치사 as</span><span class="ex">status as the world's largest polluter</span> — '~로서의'. <span class="point">★ as = 자격·신분 — 명사 앞 전치사.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">11</span>They are putting many plans into action to promote renewable energy.</div>
+        <div class="s-slash">They are putting many plans <span class="slash">/</span> into action <span class="slash">/</span> to promote renewable energy.</div>
+        <div class="s-trans">그들은 많은 계획들을 ~로 옮기고 있다 / 행동으로 / 재생에너지를 장려하기 위해.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">put A into action</span><span class="ex">putting many plans into action</span> — 'A를 실행에 옮기다'. <span class="point">★ put + 명사 + into + 명사 = '~을 실행/실천하다'.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">12</span>Also, they recently set a limit on the use of coal for fuel.</div>
+        <div class="s-slash">Also, <span class="slash">/</span> they recently set a limit <span class="slash">/</span> on the use of coal <span class="slash">/</span> for fuel.</div>
+        <div class="s-trans">또한 / 그들은 최근 제한을 두었다 / 석탄 사용에 / 연료로서의.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">set a limit on</span><span class="ex">set a limit on the use of coal</span> — '~에 제한을 두다'. <span class="point">★ place/put/set a limit on N — '제한·한도 설정' 표현.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">13</span>In Germany, "green zones" are being established in city centers, which are "restricted use areas" designed to improve air quality.</div>
+        <div class="s-slash">In Germany, <span class="slash">/</span> "green zones" are being established <span class="slash">/</span> in city centers, <span class="slash">/</span> which are "restricted use areas" <span class="slash">/</span> designed to improve air quality.</div>
+        <div class="s-trans">독일에서 / '그린 존'이 만들어지고 있다 / 도심에 / 그것은 '제한 사용 구역'이다 / 대기 질을 향상시키기 위해 설계된.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">진행형 수동태</span><span class="ex">are being established</span> — '~되고 있는 중이다'. <span class="point">★ be + being + p.p. — 진행 + 수동의 결합.</span></div>
+          <div class="item"><span class="tag">계속적 용법 which</span><span class="ex">city centers, which are "restricted use areas"</span> — 콤마 + which — 보충 설명. <span class="point">★ , which는 that으로 대체 불가.</span></div>
+          <div class="item"><span class="tag">과거분사 후치 수식</span><span class="ex">"restricted use areas" designed to improve</span> — designed = which are designed. <span class="point">★ p.p. + 부가어 — 명사 후치 수식.</span></div>
+        </div>
+      </div>
+
+      <div class="sentence-block">
+        <div class="s-eng"><span class="s-num">14</span>Vehicles can't enter the places if they don't have a sticker assuring they have an acceptable emission level.</div>
+        <div class="s-slash">Vehicles can't enter the places <span class="slash">/</span> if they don't have a sticker <span class="slash">/</span> assuring they have <span class="slash">/</span> an acceptable emission level.</div>
+        <div class="s-trans">차량들은 그 장소에 들어갈 수 없다 / 만약 그들이 스티커를 가지고 있지 않다면 / 그들이 가지고 있다는 것을 보장하는 / 허용 가능한 배기가스 배출 수준을.</div>
+        <div class="s-grammar">
+          <div class="item"><span class="tag">조건 부사절 if</span><span class="ex">if they don't have a sticker</span> — '만약 ~하지 않으면'. <span class="point">★ 조건 부사절은 미래도 현재시제로.</span></div>
+          <div class="item"><span class="tag">현재분사 후치 수식</span><span class="ex">a sticker assuring they have</span> — assuring = which assures. <span class="point">★ V-ing + 부가어 = 명사 후치 수식 (능동 의미).</span></div>
+          <div class="item"><span class="tag">that 생략</span><span class="ex">assuring (that) they have</span> — assure 뒤 that 생략. <span class="point">★ 동사 뒤 명사절 that은 자주 생략됨.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: 핵심단어 -->
+    <div class="tab-content" id="tab2-3">
+      <div class="vocab-table">
+        <div class="vocab-row header">
+          <div>단어/표현</div><div>뜻</div><div>품사</div><div>파생어</div>
+        </div>
+        <div class="vocab-row"><div class="word">planet</div><div>행성</div><div class="pos">n.</div><div class="deriv">planetary (adj.)</div></div>
+        <div class="vocab-row"><div class="word">protect</div><div>보호하다, 지키다</div><div class="pos">v.</div><div class="deriv">protection (n.), protective (adj.)</div></div>
+        <div class="vocab-row"><div class="word">take steps / measures</div><div>조치를 취하다</div><div class="pos">phr.</div><div class="deriv">—</div></div>
+        <div class="vocab-row"><div class="word">measure</div><div>조치, 대책</div><div class="pos">n.</div><div class="deriv">measurement (n.)</div></div>
+        <div class="vocab-row"><div class="word">national character</div><div>국민성</div><div class="pos">n.</div><div class="deriv">nation (n.), national (adj.)</div></div>
+        <div class="vocab-row"><div class="word">a variety of</div><div>다양한</div><div class="pos">phr.</div><div class="deriv">various (adj.), vary (v.)</div></div>
+        <div class="vocab-row"><div class="word">meet the challenge</div><div>도전에 응하다, 과제를 해결하다</div><div class="pos">phr.</div><div class="deriv">challenging (adj.)</div></div>
+        <div class="vocab-row"><div class="word">promote</div><div>장려하다, 촉진하다</div><div class="pos">v.</div><div class="deriv">promotion (n.)</div></div>
+        <div class="vocab-row"><div class="word">resident</div><div>주민, 거주자</div><div class="pos">n.</div><div class="deriv">reside (v.), residence (n.)</div></div>
+        <div class="vocab-row"><div class="word">positive</div><div>긍정적인</div><div class="pos">adj.</div><div class="deriv">positively (adv.)</div></div>
+        <div class="vocab-row"><div class="word">national tradition</div><div>국가적 전통</div><div class="pos">n.</div><div class="deriv">traditional (adj.)</div></div>
+        <div class="vocab-row"><div class="word">eco-friendly</div><div>친환경적인</div><div class="pos">adj.</div><div class="deriv">ecology (n.), ecological (adj.)</div></div>
+        <div class="vocab-row"><div class="word">subscription</div><div>구독, 가입</div><div class="pos">n.</div><div class="deriv">subscribe (v.)</div></div>
+        <div class="vocab-row"><div class="word">on a ~ basis</div><div>~한 방식으로</div><div class="pos">phr.</div><div class="deriv">—</div></div>
+        <div class="vocab-row"><div class="word">employ</div><div>활용하다, 고용하다</div><div class="pos">v.</div><div class="deriv">employment (n.), employer (n.)</div></div>
+        <div class="vocab-row"><div class="word">charging station</div><div>충전소</div><div class="pos">n.</div><div class="deriv">charge (v./n.)</div></div>
+        <div class="vocab-row"><div class="word">throughout</div><div>~의 도처에, 전역에</div><div class="pos">prep.</div><div class="deriv">—</div></div>
+        <div class="vocab-row"><div class="word">be aware of</div><div>~을 알고 있다, 인식하다</div><div class="pos">phr.</div><div class="deriv">awareness (n.)</div></div>
+        <div class="vocab-row"><div class="word">status</div><div>위상, 지위</div><div class="pos">n.</div><div class="deriv">—</div></div>
+        <div class="vocab-row"><div class="word">carbon dioxide</div><div>이산화탄소 (CO₂)</div><div class="pos">n.</div><div class="deriv">—</div></div>
+        <div class="vocab-row"><div class="word">polluter</div><div>오염시키는 주체, 오염원</div><div class="pos">n.</div><div class="deriv">pollute (v.), pollution (n.)</div></div>
+        <div class="vocab-row"><div class="word">put A into action</div><div>A를 실행에 옮기다</div><div class="pos">phr.</div><div class="deriv">—</div></div>
+        <div class="vocab-row"><div class="word">renewable energy</div><div>재생에너지</div><div class="pos">n.</div><div class="deriv">renew (v.), renewable (adj.)</div></div>
+        <div class="vocab-row"><div class="word">set a limit on</div><div>~에 제한을 두다</div><div class="pos">phr.</div><div class="deriv">limited (adj.)</div></div>
+        <div class="vocab-row"><div class="word">coal</div><div>석탄</div><div class="pos">n.</div><div class="deriv">—</div></div>
+        <div class="vocab-row"><div class="word">fuel</div><div>연료</div><div class="pos">n.</div><div class="deriv">—</div></div>
+        <div class="vocab-row"><div class="word">establish</div><div>설립하다, 조성하다</div><div class="pos">v.</div><div class="deriv">establishment (n.)</div></div>
+        <div class="vocab-row"><div class="word">restricted</div><div>제한된</div><div class="pos">adj.</div><div class="deriv">restrict (v.), restriction (n.)</div></div>
+        <div class="vocab-row"><div class="word">air quality</div><div>대기 질</div><div class="pos">n.</div><div class="deriv">—</div></div>
+        <div class="vocab-row"><div class="word">vehicle</div><div>차량</div><div class="pos">n.</div><div class="deriv">—</div></div>
+        <div class="vocab-row"><div class="word">assure</div><div>보장하다, 확언하다</div><div class="pos">v.</div><div class="deriv">assurance (n.)</div></div>
+        <div class="vocab-row"><div class="word">acceptable</div><div>허용되는, 받아들일 만한</div><div class="pos">adj.</div><div class="deriv">accept (v.), acceptance (n.)</div></div>
+        <div class="vocab-row"><div class="word">emission</div><div>배출(물), 배기가스</div><div class="pos">n.</div><div class="deriv">emit (v.)</div></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: 전문해석 -->
+    <div class="tab-content" id="tab2-4">
+      <div class="trans-box">
+        <p>지구는 우리의 고향 행성이며, 우리 모두는 지구의 환경을 지켜야 한다. 여러 나라들이 지구를 구하기 위해 서로 다른 조치를 취하고 있으며, 어떤 경우에는 이러한 조치들이 그 나라의 국민성을 보여 주기도 한다. 그 사례들을 살펴보면, 우리 세계의 국가들이 우리 행성을 지키는 도전 과제를 해결하기 위해 다양한 노력을 기울이고 있음을 알 수 있다.</p>
+        <p class="sub-h">▣ 자전거 문화 (Cycling Culture)</p>
+        <p>덴마크에서는 시 정부들이 자전거 타기를 자동차 이동보다 더 깨끗하고 건강한 수단으로 장려해 왔다. 코펜하겐 사람들의 3분의 1 이상이 자전거를 타고 학교나 직장에 간다. 한 설문조사에서 주민의 80퍼센트가 자기 도시의 자전거 문화에 대해 긍정적으로 느낀다고 답했다. 사실 자전거 이용은 덴마크의 강한 국가적 전통이다.</p>
+        <p class="sub-h">▣ 전기차 공유 (Electric Car Sharing)</p>
+        <p>프랑스 중앙 정부는 전기차 공유를 장려하기 위해 자금을 지원하고 있다. 이 나라의 목표는 도시 전역에 주차 및 충전소 네트워크를 활용하면서, 일반 대중이 유료 구독 방식으로 친환경 전기차를 이용할 수 있도록 하는 것이다.</p>
+        <p class="sub-h">▣ 재생에너지 혁신 (Renewable Energy Innovations)</p>
+        <p>중국의 지도자들은 자국이 세계 최대의 이산화탄소 오염국이라는 위상을 잘 인식하고 있다. 그들은 재생에너지를 장려하기 위해 많은 계획을 실행에 옮기고 있다. 또한 최근에는 연료용 석탄 사용에 제한을 두기도 했다.</p>
+        <p class="sub-h">▣ 그린 존 (Green Zones)</p>
+        <p>독일에서는 도심에 '그린 존'이 조성되고 있는데, 이는 대기 질을 개선하기 위해 설계된 '제한 사용 구역'이다. 차량들은 허용 가능한 배기가스 배출 수준을 갖추고 있다는 것을 보증하는 스티커가 없으면 그 구역에 진입할 수 없다.</p>
+      </div>
+    </div>
+
+    <!-- TAB 5: 주제·요지 -->
+    <div class="tab-content" id="tab2-5">
+      <div class="theme-grid">
+        <div class="theme-card">
+          <h4><span class="ic">主</span>주제 (Topic)</h4>
+          <p>지구를 지키기 위해 세계 여러 나라가 시행하고 있는 다양한 환경 보호 노력</p>
+        </div>
+        <div class="theme-card">
+          <h4><span class="ic">旨</span>요지 (Main Idea)</h4>
+          <p>덴마크의 자전거 문화, 프랑스의 전기차 공유, 중국의 재생에너지 정책, 독일의 그린 존처럼 각국은 자국의 특성을 반영한 다양한 방법으로 지구 환경을 지키기 위한 도전에 대응하고 있다.</p>
+        </div>
+        <div class="theme-card">
+          <h4><span class="ic">構</span>구조 흐름 (Structure)</h4>
+          <div class="struct-flow">
+            <div class="struct-step"><strong>① 도입</strong>지구 보호의 필요성과 국가별 조치가 국민성을 반영함</div>
+            <div class="struct-step"><strong>② 사례 1</strong>덴마크 — 자전거 문화 정착 (코펜하겐 1/3 이상)</div>
+            <div class="struct-step"><strong>③ 사례 2</strong>프랑스 — 전기차 공유 + 충전소 네트워크</div>
+            <div class="struct-step"><strong>④ 사례 3</strong>중국 — 재생에너지 + 석탄 사용 제한</div>
+            <div class="struct-step"><strong>⑤ 사례 4</strong>독일 — 그린 존 (배기가스 스티커제)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: 변형문제 -->
+    <div class="tab-content" id="tab2-6">
+      <div class="quiz-block" id="q2-1">
+        <span class="q-num">Q1 · 주제 추론</span>
+        <div class="q-title">윗글의 주제로 가장 적절한 것은?</div>
+        <div class="quiz-options">
+          <button class="q-opt" onclick="check('q2-1', this, false)"><span class="o-num">①</span>전기차의 기술적 발전과 충전 인프라의 미래</button>
+          <button class="q-opt" onclick="check('q2-1', this, false)"><span class="o-num">②</span>유럽 국가들의 대중교통 정책 비교 분석</button>
+          <button class="q-opt" onclick="check('q2-1', this, true)"><span class="o-num">③</span>지구 환경 보호를 위한 세계 여러 국가의 다양한 노력</button>
+          <button class="q-opt" onclick="check('q2-1', this, false)"><span class="o-num">④</span>이산화탄소 배출량 감축을 위한 국제 협약의 효과</button>
+          <button class="q-opt" onclick="check('q2-1', this, false)"><span class="o-num">⑤</span>도시 자전거 문화가 시민 건강에 미치는 영향</button>
+        </div>
+        <div class="q-feedback" id="fb-q2-1"></div>
+      </div>
+
+      <div class="quiz-block" id="q2-2">
+        <span class="q-num">Q2 · 빈칸 추론</span>
+        <div class="q-title">윗글의 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+        <div class="quiz-passage">
+          The leaders of China are aware of their country's status as the world's largest carbon dioxide polluter. They are putting many plans into action to promote <span class="blank">________</span> energy.
+        </div>
+        <div class="quiz-options">
+          <button class="q-opt" onclick="check('q2-2', this, false)"><span class="o-num">①</span>nuclear</button>
+          <button class="q-opt" onclick="check('q2-2', this, false)"><span class="o-num">②</span>fossil</button>
+          <button class="q-opt" onclick="check('q2-2', this, true)"><span class="o-num">③</span>renewable</button>
+          <button class="q-opt" onclick="check('q2-2', this, false)"><span class="o-num">④</span>traditional</button>
+          <button class="q-opt" onclick="check('q2-2', this, false)"><span class="o-num">⑤</span>commercial</button>
+        </div>
+        <div class="q-feedback" id="fb-q2-2"></div>
+      </div>
+
+      <div class="quiz-block" id="q2-3">
+        <span class="q-num">Q3 · 어법 오류</span>
+        <div class="q-title">밑줄 친 부분 중, 어법상 <strong>틀린</strong> 것은?</div>
+        <div class="quiz-passage">
+          Different countries are taking different steps <span class="underline">①to save</span> the Earth. In Denmark, city governments <span class="underline">②have promoted</span> cycling as cleaner and healthier than car travel. The country's goal is to provide eco-friendly electric cars for public use, <span class="underline">③employing</span> a network of parking and charging stations. The leaders of China are aware <span class="underline">④with</span> their country's status as the world's largest carbon dioxide polluter. In Germany, "green zones" are being established in city centers, <span class="underline">⑤which</span> are "restricted use areas" designed to improve air quality.
+        </div>
+        <div class="quiz-options">
+          <button class="q-opt" onclick="check('q2-3', this, false)"><span class="o-num">①</span>to save</button>
+          <button class="q-opt" onclick="check('q2-3', this, false)"><span class="o-num">②</span>have promoted</button>
+          <button class="q-opt" onclick="check('q2-3', this, false)"><span class="o-num">③</span>employing</button>
+          <button class="q-opt" onclick="check('q2-3', this, true)"><span class="o-num">④</span>with</button>
+          <button class="q-opt" onclick="check('q2-3', this, false)"><span class="o-num">⑤</span>which</button>
+        </div>
+        <div class="q-feedback" id="fb-q2-3"></div>
+      </div>
+
+      <div class="quiz-block" id="q2-4">
+        <span class="q-num">Q4 · 내용 불일치</span>
+        <div class="q-title">윗글의 내용과 일치하지 <strong>않는</strong> 것은?</div>
+        <div class="quiz-options">
+          <button class="q-opt" onclick="check('q2-4', this, false)"><span class="o-num">①</span>덴마크 코펜하겐 시민의 3분의 1 이상이 자전거로 등하교 또는 출퇴근한다.</button>
+          <button class="q-opt" onclick="check('q2-4', this, false)"><span class="o-num">②</span>프랑스 정부는 전기차 공유를 장려하기 위해 자금을 지원하고 있다.</button>
+          <button class="q-opt" onclick="check('q2-4', this, true)"><span class="o-num">③</span>중국 정부는 재생에너지 정책을 폐기하고 석탄 사용을 늘리고 있다.</button>
+          <button class="q-opt" onclick="check('q2-4', this, false)"><span class="o-num">④</span>독일의 '그린 존'은 대기 질 개선을 위해 설계된 제한 사용 구역이다.</button>
+          <button class="q-opt" onclick="check('q2-4', this, false)"><span class="o-num">⑤</span>독일에서는 배기가스 스티커가 없는 차량은 그린 존에 진입할 수 없다.</button>
+        </div>
+        <div class="q-feedback" id="fb-q2-4"></div>
+      </div>
+
+      <div class="quiz-block" id="q2-5">
+        <span class="q-num">Q5 · 글의 순서</span>
+        <div class="q-title">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+        <div class="quiz-passage">
+          <strong>(주어진 글)</strong> The Earth is our home planet, and we all must protect its environment. Different countries are taking different steps to save the Earth.<br><br>
+          <strong>(A)</strong> The leaders of China are aware of their country's status as the world's largest carbon dioxide polluter. They are putting many plans into action to promote renewable energy.<br><br>
+          <strong>(B)</strong> In Denmark, city governments have promoted cycling as cleaner and healthier than car travel. More than one-third of the people in Copenhagen ride bicycles to school or work.<br><br>
+          <strong>(C)</strong> In Germany, "green zones" are being established in city centers, which are "restricted use areas" designed to improve air quality.
+        </div>
+        <div class="quiz-options">
+          <button class="q-opt" onclick="check('q2-5', this, false)"><span class="o-num">①</span>(A) - (B) - (C)</button>
+          <button class="q-opt" onclick="check('q2-5', this, false)"><span class="o-num">②</span>(A) - (C) - (B)</button>
+          <button class="q-opt" onclick="check('q2-5', this, true)"><span class="o-num">③</span>(B) - (A) - (C)</button>
+          <button class="q-opt" onclick="check('q2-5', this, false)"><span class="o-num">④</span>(C) - (A) - (B)</button>
+          <button class="q-opt" onclick="check('q2-5', this, false)"><span class="o-num">⑤</span>(C) - (B) - (A)</button>
+        </div>
+        <div class="q-feedback" id="fb-q2-5"></div>
+      </div>
+
+      <!-- 서술형 -->
+      <div class="essay-block">
+        <span class="q-num">서술형 1 · 빈칸 요약</span>
+        <div class="q-title">다음 빈칸 (A), (B)에 들어갈 말을 본문에서 찾아 쓰시오.</div>
+        <div class="cond">조건: 본문의 표현을 그대로 사용할 것.</div>
+        <div class="quiz-passage">
+          France is providing money to promote electric car <strong>(A)</strong> ________ on a paid subscription basis, while Germany is establishing "green zones" where vehicles need a sticker that assures they have an acceptable <strong>(B)</strong> ________ level.
+        </div>
+        <textarea class="essay-textarea" placeholder="(A): &#10;(B): "></textarea>
+        <button class="essay-toggle" onclick="toggleAns('ans2-1')">▼ 모범답안 보기</button>
+        <div class="essay-answer" id="ans2-1">
+          <strong>모범답안</strong>
+          (A) sharing<br>
+          (B) emission
+        </div>
+      </div>
+
+      <div class="essay-block">
+        <span class="q-num">서술형 2 · 영어 서술</span>
+        <div class="q-title">다음 질문에 본문 내용을 근거로 영어로 답하시오.</div>
+        <div class="cond">조건: 완전한 영어 문장으로 작성, 30단어 내외.</div>
+        <div class="quiz-passage">
+          Q. What two main actions has China taken to protect the environment, according to the passage?
+        </div>
+        <textarea class="essay-textarea" placeholder="Write your answer here..."></textarea>
+        <button class="essay-toggle" onclick="toggleAns('ans2-2')">▼ 모범답안 보기</button>
+        <div class="essay-answer" id="ans2-2">
+          <strong>모범답안</strong>
+          China is putting many plans into action to promote renewable energy, and it has also recently set a limit on the use of coal for fuel.
+        </div>
+      </div>
+
+      <div class="essay-block">
+        <span class="q-num">서술형 3 · 한국어 서술</span>
+        <div class="q-title">다음 질문에 본문 내용을 근거로 한국어로 답하시오.</div>
+        <div class="cond">조건: 한국어로 두 문장 이내, 본문의 핵심 내용을 활용할 것.</div>
+        <div class="quiz-passage">
+          Q. 글쓴이가 각국의 환경 보호 조치를 통해 전달하고자 하는 핵심 메시지를 서술하시오.
+        </div>
+        <textarea class="essay-textarea" placeholder="여기에 답을 작성하세요..."></textarea>
+        <button class="essay-toggle" onclick="toggleAns('ans2-3')">▼ 모범답안 보기</button>
+        <div class="essay-answer" id="ans2-3">
+          <strong>모범답안</strong>
+          지구는 우리 모두가 지켜야 할 고향이며, 세계 각국은 자국의 국민성과 특성에 맞는 다양한 방식으로 지구를 구하기 위한 도전 과제에 대응하고 있다는 것이다. 자전거·전기차 공유·재생에너지·그린 존 등 그 형태는 다르지만 모두 환경 보호라는 공통의 목표를 향하고 있다.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</main>
+
+<script>
+// 1) 사이드바 - 지문 전환
+function showPassage(n) {
+  var passages = document.getElementsByClassName('passage');
+  for (var i = 0; i < passages.length; i++) {
+    passages[i].classList.remove('active');
+  }
+  var target = document.getElementById('passage' + n);
+  if (target) target.classList.add('active');
+  var btns = document.getElementsByClassName('passage-btn');
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].classList.remove('active');
+  }
+  if (btns[n - 1]) btns[n - 1].classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// 2) 탭 전환
+function showTab(p, t) {
+  var passage = document.getElementById('passage' + p);
+  if (!passage) return;
+  var tabContents = passage.getElementsByClassName('tab-content');
+  for (var i = 0; i < tabContents.length; i++) {
+    tabContents[i].classList.remove('active');
+  }
+  var targetTab = document.getElementById('tab' + p + '-' + t);
+  if (targetTab) targetTab.classList.add('active');
+  var tabBtns = passage.getElementsByClassName('tab-btn');
+  for (var j = 0; j < tabBtns.length; j++) {
+    tabBtns[j].classList.remove('active');
+  }
+  if (tabBtns[t - 1]) tabBtns[t - 1].classList.add('active');
+}
+
+// 3) 변형문제 정답 확인
+function check(qId, btnEl, isCorrect) {
+  var quizBlock = document.getElementById(qId);
+  if (!quizBlock) return;
+  var allOpts = quizBlock.getElementsByClassName('q-opt');
+  for (var i = 0; i < allOpts.length; i++) {
+    allOpts[i].disabled = true;
+  }
+  if (isCorrect) {
+    btnEl.classList.add('correct');
+  } else {
+    btnEl.classList.add('wrong');
+    for (var k = 0; k < allOpts.length; k++) {
+      var attr = allOpts[k].getAttribute('onclick') || '';
+      if (attr.indexOf('true') !== -1) {
+        allOpts[k].classList.add('correct');
+        break;
+      }
+    }
+  }
+  var fb = document.getElementById('fb-' + qId);
+  if (fb) {
+    if (isCorrect) {
+      fb.innerHTML = '<strong>✓ 정답입니다!</strong>잘 골랐습니다.';
+      fb.className = 'q-feedback correct show';
+    } else {
+      fb.innerHTML = '<strong>✗ 오답입니다.</strong>녹색으로 표시된 보기가 정답입니다.';
+      fb.className = 'q-feedback wrong show';
+    }
+  }
+}
+
+// 4) 서술형 모범답안 토글
+function toggleAns(id) {
+  var ans = document.getElementById(id);
+  if (!ans) return;
+  if (ans.classList.contains('show')) {
+    ans.classList.remove('show');
+  } else {
+    ans.classList.add('show');
+  }
+}
+</script>
+</body>
+</html>
